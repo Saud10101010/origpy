@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "origpy"
+version = "0.1.2"
+description = "Origin-aware values for Python"
+authors = ["thundersl"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "origpy", from = "src" }]
+include = [
+    "src/origpy/py.typed",
+    { path = "examples", format = "sdist" },
+]
+keywords = ["provenance", "lineage", "metadata", "debugging", "audit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+
+[tool.poetry.scripts]
+origpy = "origpy.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.semantic_release]
+version_toml = [
+    "pyproject.toml:tool.poetry.version",
+]                                                    # version location
+branch = "main"                                      # branch to make releases of
+changelog_file = "CHANGELOG.md"                      # changelog file
+build_command = "pip install poetry && poetry build" # build dists 
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
